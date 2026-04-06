@@ -60,6 +60,10 @@ yarn-error.log
 **/Pods/
 /vendor/bundle/
 
+# Downloaded on `pod install` (see Podfile `ensure_ssh_vendor!`)
+ios/Vendor/SSHLibs/*.xcframework
+ios/Vendor/SSHLibs/*.zip
+
 # Temporary files created by Metro to check the health of the file watcher
 .metro-health-check*
 
