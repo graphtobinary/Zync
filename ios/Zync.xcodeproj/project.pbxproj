@@ -106,6 +106,41 @@
 			remoteGlobalIDString = 0D2D2CEDFAD7654F54ECB440E5884DCA;
 			remoteInfo = RNSSHClient;
 		};
+		45C55B272F850E380022EFFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 010529B54CB3EF6A20305B86A37D41BB;
+			remoteInfo = "react-native-encrypted-storage";
+		};
+		45C55B292F850E380022EFFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 4D70E26AAA3A25BD952B28E7934DAB1C;
+			remoteInfo = "react-native-segmented-control";
+		};
+		45C55B2B2F850E380022EFFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9311D14EE470834D0E1A7E684D52BB29;
+			remoteInfo = RNKeychain;
+		};
+		45C55B2D2F850E380022EFFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 90EE8D3C082C157169540FC8F5913DAD;
+			remoteInfo = RNSVG;
+		};
+		45C55B2F2F850E380022EFFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 56554E6B3CBAABB979BD4133E3F13C59;
+			remoteInfo = "RNSVG-RNSVGFilters";
+		};
 		A277C5D12D9A000100E9B192 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A277C5D02D9A000100E9B192 /* Pods.xcodeproj */;
@@ -171,12 +206,17 @@
 				456417B52F7FF57400796E20 /* libRCTSwiftUIWrapper.a */,
 				456417B72F7FF57400796E20 /* React-Core_privacy.bundle */,
 				456417B92F7FF57400796E20 /* React-cxxreact_privacy.bundle */,
+				45C55B282F850E380022EFFC /* libreact-native-encrypted-storage.a */,
 				456417BB2F7FF57400796E20 /* libreact-native-safe-area-context.a */,
+				45C55B2A2F850E380022EFFC /* libreact-native-segmented-control.a */,
 				456417BD2F7FF57400796E20 /* libreact-native-webview.a */,
 				456417BF2F7FF57400796E20 /* libReactAppDependencyProvider.a */,
 				456417C12F7FF57400796E20 /* libReactCodegen.a */,
+				45C55B2C2F850E380022EFFC /* libRNKeychain.a */,
 				456417C32F7FF57400796E20 /* libRNScreens.a */,
 				456417C52F7FF57400796E20 /* libRNSSHClient.a */,
+				45C55B2E2F850E380022EFFC /* libRNSVG.a */,
+				45C55B302F850E380022EFFC /* RNSVGFilters.bundle */,
 				454935EF2F80E14200310CAF /* libSplashView.a */,
 			);
 			name = Products;
@@ -375,6 +415,41 @@
 			remoteRef = 456417C42F7FF57400796E20 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		45C55B282F850E380022EFFC /* libreact-native-encrypted-storage.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-encrypted-storage.a";
+			remoteRef = 45C55B272F850E380022EFFC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		45C55B2A2F850E380022EFFC /* libreact-native-segmented-control.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = "libreact-native-segmented-control.a";
+			remoteRef = 45C55B292F850E380022EFFC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		45C55B2C2F850E380022EFFC /* libRNKeychain.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNKeychain.a;
+			remoteRef = 45C55B2B2F850E380022EFFC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		45C55B2E2F850E380022EFFC /* libRNSVG.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libRNSVG.a;
+			remoteRef = 45C55B2D2F850E380022EFFC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		45C55B302F850E380022EFFC /* RNSVGFilters.bundle */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = RNSVGFilters.bundle;
+			remoteRef = 45C55B2F2F850E380022EFFC /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -499,7 +574,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = PSJZU2LQBR;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Zync/Info.plist;
@@ -518,6 +595,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.bq011.zync;
 				PRODUCT_NAME = Zync;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -533,7 +611,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = PSJZU2LQBR;
 				INFOPLIST_FILE = Zync/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Zync;
@@ -551,6 +631,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.bq011.zync;
 				PRODUCT_NAME = Zync;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5.0;

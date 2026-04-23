@@ -1,4 +1,4 @@
-package com.zync
+package com.bq011.zync
 
 import android.app.Application
 import com.facebook.react.PackageList

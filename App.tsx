@@ -1,34 +1,44 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'react-native';
+import { hideSplash } from 'react-native-splash-view';
 
-import HomeScreen from './src/screens/HomeScreen';
-import TerminalScreen from './src/screens/TerminalScreen';
+import MainTabs from './src/navigation/MainTabs';
+import ShellDetailScreen from './src/screens/ShellDetailScreen';
+import { useZyncStore } from './src/store/useZyncStore';
 
 export type RootStackParamList = {
-  Home: undefined;
-  Terminal: { hostId?: string; host: string; port: number; username: string; password?: string };
+  MainTabs: undefined;
+  ShellDetail: { sessionId: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function App(): React.JSX.Element {
+  const theme = useZyncStore(s => s.theme);
+
+  useEffect(() => {
+    const t = setTimeout(() => hideSplash(), 800);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <SafeAreaProvider>
       <NavigationContainer>
-        <StatusBar barStyle="light-content" backgroundColor="#121212" />
+        <StatusBar
+          barStyle={theme === 'dark' ? 'light-content' : 'dark-content'}
+          backgroundColor={theme === 'dark' ? '#121212' : '#f2f2f7'}
+        />
         <Stack.Navigator
-          initialRouteName="Home"
+          initialRouteName="MainTabs"
           screenOptions={{
-            headerStyle: { backgroundColor: '#1e1e1e' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-            contentStyle: { backgroundColor: '#121212' },
+            headerShown: false,
+            contentStyle: { backgroundColor: theme === 'dark' ? '#121212' : '#f2f2f7' },
           }}>
-          <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Servers' }} />
-          <Stack.Screen name="Terminal" component={TerminalScreen} options={{ title: 'Terminal', headerShown: false }} />
+          <Stack.Screen name="MainTabs" component={MainTabs} />
+          <Stack.Screen name="ShellDetail" component={ShellDetailScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

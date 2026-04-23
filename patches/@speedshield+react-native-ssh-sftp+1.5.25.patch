@@ -1,24 +1,104 @@
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/build.gradle b/node_modules/@speedshield/react-native-ssh-sftp/android/build.gradle
-index c1b0818..71188c5 100644
+index c1b0818..315b6a0 100644
 --- a/node_modules/@speedshield/react-native-ssh-sftp/android/build.gradle
 +++ b/node_modules/@speedshield/react-native-ssh-sftp/android/build.gradle
-@@ -1,7 +1,7 @@
+@@ -1,42 +1,31 @@
++apply plugin: 'com.android.library'
++
++def safeExtGet(prop, fallback) {
++    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
++}
++
++android {
++    namespace "me.keeex.rnssh"
++    compileSdkVersion safeExtGet('compileSdkVersion', 34)
++
++    defaultConfig {
++        minSdkVersion safeExtGet('minSdkVersion', 21)
++        targetSdkVersion safeExtGet('targetSdkVersion', 34)
++    }
++}
++
++repositories {
++    google()
++    mavenCentral()
++}
++
++dependencies {
++    implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
++
++    // React Native 0.71+ uses react-android artifact (not react-native:+)
++    api 'com.facebook.react:react-android'
++
++    api 'com.github.mwiede:jsch:0.2.17'
++    api 'com.fasterxml.jackson.core:jackson-core:2.10.3'
++    api 'com.fasterxml.jackson.core:jackson-databind:2.10.3'
++}
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/me/keeex/rnssh/RNSshClientModule.java b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/me/keeex/rnssh/RNSshClientModule.java
+index 89a0053..0f799a6 100644
+--- a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/me/keeex/rnssh/RNSshClientModule.java
++++ b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/java/me/keeex/rnssh/RNSshClientModule.java
+@@ -38,6 +38,7 @@ import java.util.Locale;
+ import java.util.Map;
+ import java.util.Properties;
+ import java.util.Vector;
++import java.nio.charset.StandardCharsets;
  
- buildscript {
-     repositories {
--        jcenter()
-+        mavenCentral()
-         google()
-     }
+ import okhttp3.internal.Util;
  
-@@ -29,7 +29,6 @@ android {
+@@ -57,7 +58,8 @@ public class RNSshClientModule extends ReactContextBaseJavaModule {
+   private class SSHClient {
+     Session _session;
+     String _key;
+-    BufferedReader _bufferedReader;
++    /** Raw PTY input; line-based reading breaks interactive shells (blocks until \\n). */
++    InputStream _shellInput;
+     DataOutputStream _dataOutputStream;
+     Channel _channel = null;
+     ChannelSftp _sftpSession = null;
+@@ -295,19 +297,23 @@ public class RNSshClientModule extends ReactContextBaseJavaModule {
  
- repositories {
-     mavenCentral()
--    jcenter()
- }
+           InputStream in = channel.getInputStream();
+           client._channel = channel;
+-          client._bufferedReader = new BufferedReader(new InputStreamReader(in));
++          client._shellInput = in;
+           client._dataOutputStream = new DataOutputStream(channel.getOutputStream());
  
- dependencies {
+           callback.invoke();
+ 
+-//        int charVal;
+-          String line;
+-          while (client._bufferedReader != null && (line = client._bufferedReader.readLine()) != null) {
++          byte[] buffer = new byte[8192];
++          int n;
++          while (client._shellInput != null && client._channel != null && client._channel.isConnected()) {
++            n = client._shellInput.read(buffer);
++            if (n == -1) {
++              break;
++            }
+             WritableMap map = Arguments.createMap();
+             map.putString("name", "Shell");
+             map.putString("key", key);
+-            map.putString("value", line + '\n');
+-//          map.putString("value", String.valueOf(charVal));
++            // ISO-8859-1 preserves bytes 0–255 so JS can treat the string as raw terminal bytes.
++            map.putString("value", new String(buffer, 0, n, StandardCharsets.ISO_8859_1));
+             sendEvent(reactContext, "Shell", map);
+           }
+ 
+@@ -366,9 +372,10 @@ public class RNSshClientModule extends ReactContextBaseJavaModule {
+               client._dataOutputStream.close();
+           }
+ 
+-          if (client._bufferedReader != null) {
+-              client._bufferedReader.close();
++          if (client._shellInput != null) {
++              client._shellInput.close();
+           }
++          client._shellInput = null;
+         } catch (IOException error) {
+           Log.e(LOGTAG, "Error closing shell:" + error.getMessage());
+         } catch (Exception error) {
 diff --git a/node_modules/@speedshield/react-native-ssh-sftp/lib/sshclient.js b/node_modules/@speedshield/react-native-ssh-sftp/lib/sshclient.js
 index 44b5141..f446a0e 100644
 --- a/node_modules/@speedshield/react-native-ssh-sftp/lib/sshclient.js
@@ -31,3 +111,11 @@ index 44b5141..f446a0e 100644
  const NATIVE_EVENT_SHELL = 'Shell';
  const NATIVE_EVENT_DOWNLOAD_PROGRESS = 'DownloadProgress';
  const NATIVE_EVENT_UPLOAD_PROGRESS = 'UploadProgress';
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/AndroidManifest.xml b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/AndroidManifest.xml
+index 1d7c559..1831250 100644
+--- a/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/AndroidManifest.xml
++++ b/node_modules/@speedshield/react-native-ssh-sftp/android/src/main/AndroidManifest.xml
+@@ -1,2 +1,2 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="me.dylankenneally.rnssh">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ </manifest>

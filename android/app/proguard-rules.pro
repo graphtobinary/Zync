@@ -55,4 +55,4 @@
 -keep class com.splashview.** { *; }
 
 # App entry
--keep class com.zync.** { *; }
+-keep class com.bq011.zync.** { *; }
